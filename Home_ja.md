@@ -46,7 +46,7 @@ document.querySelectorAll('input[name^="entry"]')
 
 下記のサンプルをベースに組みます。
 
-```
+```html
 <html>
 <head>
 <script src="https://code.jquery.com/jquery-1.12.2.min.js" integrity="sha256-lZFHibXzMHo3GGeehn1hudTAP3Sc0uKXBXAzHX1sjtk=" crossorigin="anonymous"></script>
@@ -120,7 +120,7 @@ $(document).ready(function(){
 
 ##### 完成例
 
-```
+```html
 <html>
 <head>
 <script src="https://code.jquery.com/jquery-1.12.2.min.js" integrity="sha256-lZFHibXzMHo3GGeehn1hudTAP3Sc0uKXBXAzHX1sjtk=" crossorigin="anonymous"></script>
@@ -159,3 +159,5 @@ $(document).ready(function(){
 ```
 
 ### どこかにアップロードして動くか確かめます。
+
+### デザインを整え、本命のサイトに設置します。

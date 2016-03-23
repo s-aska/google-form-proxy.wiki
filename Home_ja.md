@@ -94,7 +94,7 @@ $(document).ready(function(){
 
 ##### 4-2. 質問用の入力欄を作る
 
-`3.` で取得した `<input type="hidden" name="entry.数字" jsname="L9xHkb">` の type を text に変え、jsnameを消します。
+`3.` で取得した `<input type="hidden" name="entry.数字" jsname="L9xHkb">` の hidden を text に変え、jsnameを消します。
 
 例)
 
@@ -102,7 +102,9 @@ $(document).ready(function(){
 
 これがオリジナルフォームの入力欄となります。
 
-必須入力にしたい場合は `<input type="text" name="entry.数字" required>` と付けます。（古いブラウザでは無視されます）
+必須入力にしたい場合は `<input type="text" name="entry.1070492133" required>` と `required` を付けます。
+
+※古いブラウザでは無視されます
 
 ##### 完成例
 
@@ -136,7 +138,7 @@ $(document).ready(function(){
 </script>
 </head>
 <body>
-  <form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM">
+  <form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbC">
     質問1: <input type="text" name="entry.1070492133" value="">
     <button>回答</button>
   </form>
@@ -145,4 +147,3 @@ $(document).ready(function(){
 ```
 
 #### 5. どこかにアップロードして動くか確かめます。
-

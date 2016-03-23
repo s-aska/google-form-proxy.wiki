@@ -30,7 +30,7 @@ https://docs.google.com/forms/u/0/ でアンケートを作成します。
 
 回答ページのURLは `https://docs.google.com/forms/d/{フォームキー}/viewform` となっています。
 
-例)
+例）
 
 `https://docs.google.com/forms/d/1Qf48eC4C7-oknhHNzly/viewform`
 
@@ -46,7 +46,7 @@ document.querySelectorAll('input[name^="entry"]')
 
 すると **回答欄に使うHTML** が質問の数だけ上から順に出てきます、これを後で使うのでメモしておきます。
 
-例)
+例）
 
 ```html
 <input type="hidden" name="entry.1070492133" jsname="L9xHkb">, <input type="hidden" name="entry.1070492134" jsname="L9xHkb">, <input type="hidden" name="entry.1070492135" jsname="L9xHkb">
@@ -98,7 +98,7 @@ $(document).ready(function(){
 
 `<form data-form-key="フォームキー">` のフォームキーを **2.** で控えた **フォームキー** に置き換えます。
 
-例)
+例）
 
 `<form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM">` 
 
@@ -106,13 +106,13 @@ $(document).ready(function(){
 
 **3.** で取得した **回答欄に使うHTML** の **hidden** を **text** に変え、**jsname** を消します。
 
-修正前)
+修正前）
 
 ```html
 <input type="hidden" name="entry.1070492133" jsname="L9xHkb">, <input type="hidden" name="entry.1070492134" jsname="L9xHkb">, <input type="hidden" name="entry.1070492135" jsname="L9xHkb">
 ```
 
-修正後)
+修正後）
 
 ```html
 <input type="text" name="entry.1070492133">
@@ -124,7 +124,7 @@ $(document).ready(function(){
 
 必須入力にしたい場合は `required` を付けます。
 
-例)
+例）
 
 ```html
 <input type="text" name="entry.1070492133" required>
@@ -136,7 +136,7 @@ $(document).ready(function(){
 
 回答欄の説明や改行などは適時追加します。
 
-例)
+例）
 
 ```html
 好きな映画: <input type="text" name="entry.1070492133" required><br>

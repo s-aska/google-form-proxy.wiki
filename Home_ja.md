@@ -49,7 +49,9 @@ document.querySelectorAll('input[name^="entry"]')
 例）
 
 ```html
-<input type="hidden" name="entry.1070492133" jsname="L9xHkb">, <input type="hidden" name="entry.1070492134" jsname="L9xHkb">, <input type="hidden" name="entry.1070492135" jsname="L9xHkb">
+<input type="hidden" name="entry.1070492133" jsname="L9xHkb">,
+<input type="hidden" name="entry.1070492134" jsname="L9xHkb">,
+<input type="hidden" name="entry.1070492135" jsname="L9xHkb">
 ```
 
 #### 4. オリジナルのアンケート回答画面を作る
@@ -109,7 +111,9 @@ $(document).ready(function(){
 修正前）
 
 ```html
-<input type="hidden" name="entry.1070492133" jsname="L9xHkb">, <input type="hidden" name="entry.1070492134" jsname="L9xHkb">, <input type="hidden" name="entry.1070492135" jsname="L9xHkb">
+<input type="hidden" name="entry.1070492133" jsname="L9xHkb">,
+<input type="hidden" name="entry.1070492134" jsname="L9xHkb">,
+<input type="hidden" name="entry.1070492135" jsname="L9xHkb">
 ```
 
 修正後）

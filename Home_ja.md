@@ -41,7 +41,7 @@ https://docs.google.com/forms/u/0/ でアンケートを作成します。
 回答ページでJavascriptコンソールを開いて以下をコマンドを実行します。 [参考](https://gist.github.com/s-aska/29c9f6bae1b8d645d3b8)
 
 ```js
-document.querySelectorAll('input[name^="entry"]')
+var ds = document.querySelectorAll('input[name^="entry"]'); var s = ''; for (var i = 0; i < ds.length; i++) { ds[i].removeAttribute('jsname');s += ds[i].outerHTML + "<br>\n" }; s.replace(/hidden/g, 'text');
 ```
 
 すると **回答欄に使うHTML** が質問の数だけ上から順に出てきます、これを後で使うのでメモしておきます。

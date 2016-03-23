@@ -8,7 +8,97 @@ Google Form に対しあらゆるWebサイトから投稿できるようにす�
 
 Google Form は iframe による埋め込みに対応しているので、iframe または Google Form へのリンクに切り替えて下さい。
 
-## どうやって使えばいいですか
+## 使い方
 
-heroku などサーバーにデプロイし、マニュアル通りにHTMLを組むと使えます。
+### サーバーにデプロイ
 
+Heroku を使う場合は https://github.com/s-aska/google-form-proxy/ の Deploy to Heroku ボタンを使います。
+
+既にProxyサーバーが提供されている場合、このステップはスキップします。
+
+### Google From でアンケートを作る
+
+#### アンケート作成
+
+https://docs.google.com/forms/u/0/ でアンケートを作成します。
+
+質問をすべて「記述式」で作成し、保存します。
+
+#### アンケートのフォームキーを控える
+
+「プレビュー」から回答ページに遷移できます。
+
+回答ページのURLは https://docs.google.com/forms/d/{フォームキー}/viewform となっています。
+
+例) https://docs.google.com/forms/d/1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM/viewform
+
+#### 質問のkeyを控える
+
+回答ページでデベロッパーツールのJavascriptコンソールを開いて以下をコマンドを実行します。 [参考](https://gist.github.com/s-aska/29c9f6bae1b8d645d3b8)
+
+```js
+document.querySelectorAll('input[name^="entry"]')
+```
+
+すると質問の数だけ `<input type=​"hidden" name=​"entry.数字" jsname=​"...">`​ というのHTMLが出てきます、この `entry.数字` を後で使うのでメモしておきます。
+
+#### オリジナルのアンケート回答画面を作る
+
+下記のサンプルをベースに組みます。
+
+##### フォームキーをform要素に指定
+
+`<form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM">` のダブルクオーテーションの中身をフォームキーに置き換えます。
+
+##### 質問用の入力欄を作る
+
+HTMLソースから取得した `<input type=​"hidden" name=​"entry.数字" jsname=​"L9xHkb">` の type を text に変え、jsnameを消します。
+
+##### 例)
+
+`<input type=​"text" name=​"entry.数字">​`
+
+必須入力にしたい場合は `<input type=​"text" name=​"entry.数字" required>` と付けます。（古いブラウザでは無視されます）
+
+##### 例)
+
+```
+<html>
+<head>
+<script src="https://code.jquery.com/jquery-1.12.2.min.js" integrity="sha256-lZFHibXzMHo3GGeehn1hudTAP3Sc0uKXBXAzHX1sjtk=" crossorigin="anonymous"></script>
+<script type="text/javascript">
+(function ($, window, document) {
+$(document).ready(function(){
+  var form = $('form[data-form-key]');
+  form.on('submit', function(e){
+    e.preventDefault();
+    var data = form.serialize();
+    var formKey = form.data('form-key');
+    $.ajax({
+      url: "https://google-form-proxy.herokuapp.com/" + formKey,
+      data: form.serialize(),
+      type: "POST",
+      crossDomain: true,
+      dataType: 'json'
+    }).done(function(data){
+      alert('回答ありがとうございました。');
+    }).fail(function(){
+      //
+      alert('回答は失敗しました。');
+    });
+  });
+});
+})(jQuery, window, document);
+
+</script>
+</head>
+<body>
+  <form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM">
+    <input type="text" name="entry.1070492133" value="">
+    <button>Send</button>
+  </form>
+</body>
+</html>
+```
+
+#### どこかにアップロードして動くか確かめます。

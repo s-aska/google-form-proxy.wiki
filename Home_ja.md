@@ -102,9 +102,13 @@ $(document).ready(function(){
 
 これがオリジナルフォームの入力欄となります。
 
-必須入力にしたい場合は `<input type="text" name="entry.1070492133" required>` と `required` を付けます。
+必須入力にしたい場合は `required` を付けます。
 
-※古いブラウザでは無視されます
+例)
+
+`<input type="text" name="entry.1070492133" required>`
+
+※古いブラウザでは無視されます。
 
 ##### 完成例
 

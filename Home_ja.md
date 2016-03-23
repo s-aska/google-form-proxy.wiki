@@ -92,7 +92,7 @@ $(document).ready(function(){
 
 `<form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM">` 
 
-##### 4-2. 質問用の入力欄を作る
+##### 4-2. 回答用の入力欄を質問の数だけ作る
 
 `3.` で取得した `<input type="hidden" name="entry.数字" jsname="L9xHkb">` の hidden を text に変え、jsnameを消します。
 

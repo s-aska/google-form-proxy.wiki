@@ -77,7 +77,7 @@ $(document).ready(function(){
 </head>
 <body>
   <form data-form-key="フォームキー">
-    質問1: <input type="text" name="質問のキー" value="">
+    回答欄エリア
     <button>回答</button>
   </form>
 </body>
@@ -86,7 +86,7 @@ $(document).ready(function(){
 
 ##### 4-1. フォームキーをform要素に指定
 
-`<form data-form-key="フォームキー">` のフォームキーを `2.` で控えたフォームキーに置き換えます。
+`<form data-form-key="フォームキー">` の**フォームキ**ーを **2.** で控えたフォームキーに置き換えます。
 
 例)
 
@@ -94,13 +94,13 @@ $(document).ready(function(){
 
 ##### 4-2. 回答用の入力欄を質問の数だけ作る
 
-`3.` で取得した `<input type="hidden" name="entry.数字" jsname="L9xHkb">` の hidden を text に変え、jsnameを消します。
+**3.** で取得した `<input type="hidden" name="entry.数字" jsname="L9xHkb">` の **hidden** を **text** に変え、**jsname** を消します。
 
 例)
 
 `<input type="text" name="entry.1070492133">`
 
-これがオリジナルフォームの入力欄となります。
+**これがオリジナルフォームの入力欄となります。**
 
 必須入力にしたい場合は `required` を付けます。
 
@@ -109,6 +109,14 @@ $(document).ready(function(){
 `<input type="text" name="entry.1070492133" required>`
 
 ※古いブラウザでは無視されます。
+
+回答欄の説明などは適時追加します。
+
+例)
+
+`好きな映画: <input type="text" name="entry.1070492133" required>`
+
+出来上がった回答欄を「回答欄エリア」に貼り付けます。
 
 ##### 完成例
 
@@ -143,7 +151,7 @@ $(document).ready(function(){
 </head>
 <body>
   <form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbC">
-    質問1: <input type="text" name="entry.1070492133" value="">
+    好きな映画: <input type="text" name="entry.1070492133" required>
     <button>回答</button>
   </form>
 </body>

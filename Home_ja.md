@@ -28,19 +28,21 @@ https://docs.google.com/forms/u/0/ でアンケートを作成します。
 
 「プレビュー」から回答ページに遷移できます。
 
-回答ページのURLは https://docs.google.com/forms/d/{フォームキー}/viewform となっています。
+回答ページのURLは `https://docs.google.com/forms/d/{フォームキー}/viewform` となっています。
 
-例) https://docs.google.com/forms/d/1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbCM/viewform
+例)
+
+`https://docs.google.com/forms/d/1Qf48eC4C7-oknhHNzly/viewform`
 
 #### 3. 質問のkeyを控える
 
-回答ページでデベロッパーツールのJavascriptコンソールを開いて以下をコマンドを実行します。 [参考](https://gist.github.com/s-aska/29c9f6bae1b8d645d3b8)
+回答ページでJavascriptコンソールを開いて以下をコマンドを実行します。 [参考](https://gist.github.com/s-aska/29c9f6bae1b8d645d3b8)
 
 ```js
 document.querySelectorAll('input[name^="entry"]')
 ```
 
-すると質問の数だけ `<input type=​"hidden" name=​"entry.数字" jsname=​"...">`​ というのHTMLが出てきます、この `entry.数字` を後で使うのでメモしておきます。
+すると質問の数だけ `<input type=​"hidden" name=​"entry.数字" jsname=​"...">`​ というのHTMLが出てきます、これを後で使うのでメモしておきます。
 
 #### 4. オリジナルのアンケート回答画面を作る
 
@@ -150,8 +152,10 @@ $(document).ready(function(){
 </script>
 </head>
 <body>
-  <form data-form-key="1Qf48eC4C7NESlzdbMocq-oknhHNzly3IfFMBqO8qbC">
-    好きな映画: <input type="text" name="entry.1070492133" required>
+  <form data-form-key="1Qf48eC4C7-oknhHNzly">
+    好きな映画: <input type="text" name="entry.1070492133" required><br>
+    好きな食べ物: <input type="text" name="entry.1070492134" required><br>
+    メールアドレス: <input type="text" name="entry.1070492135" required>
     <button>回答</button>
   </form>
 </body>

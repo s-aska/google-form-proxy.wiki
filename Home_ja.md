@@ -34,6 +34,8 @@ https://docs.google.com/forms/u/0/ でアンケートを作成します。
 
 `https://docs.google.com/forms/d/1Qf48eC4C7-oknhHNzly/viewform`
 
+この `1Qf48eC4C7-oknhHNzly` の部分が **フォームキー** です、控えておきます。
+
 #### 3. 質問のkeyを控える
 
 回答ページでJavascriptコンソールを開いて以下をコマンドを実行します。 [参考](https://gist.github.com/s-aska/29c9f6bae1b8d645d3b8)
@@ -42,7 +44,13 @@ https://docs.google.com/forms/u/0/ でアンケートを作成します。
 document.querySelectorAll('input[name^="entry"]')
 ```
 
-すると質問の数だけ `<input type=​"hidden" name=​"entry.数字" jsname=​"...">`​ というのHTMLが出てきます、これを後で使うのでメモしておきます。
+すると **回答欄に使うHTML** が質問の数だけ上から順に出てきます、これを後で使うのでメモしておきます。
+
+例)
+
+```html
+<input type="hidden" name="entry.1070492133" jsname="L9xHkb">, <input type="hidden" name="entry.1070492134" jsname="L9xHkb">, <input type="hidden" name="entry.1070492135" jsname="L9xHkb">
+```
 
 #### 4. オリジナルのアンケート回答画面を作る
 
@@ -88,7 +96,7 @@ $(document).ready(function(){
 
 ##### 4-1. フォームキーをform要素に指定
 
-`<form data-form-key="フォームキー">` の**フォームキ**ーを **2.** で控えたフォームキーに置き換えます。
+`<form data-form-key="フォームキー">` のフォームキーを 2. で控えた **フォームキー** に置き換えます。
 
 例)
 
@@ -96,27 +104,45 @@ $(document).ready(function(){
 
 ##### 4-2. 回答用の入力欄を質問の数だけ作る
 
-**3.** で取得した `<input type="hidden" name="entry.数字" jsname="L9xHkb">` の **hidden** を **text** に変え、**jsname** を消します。
+3. で取得した **回答欄に使うHTML** の **hidden** を **text** に変え、**jsname** を消します。
 
-例)
+修正前)
 
-`<input type="text" name="entry.1070492133">`
+```html
+<input type="hidden" name="entry.1070492133" jsname="L9xHkb">, <input type="hidden" name="entry.1070492134" jsname="L9xHkb">, <input type="hidden" name="entry.1070492135" jsname="L9xHkb">
+```
 
-**これがオリジナルフォームの入力欄となります。**
+修正後)
+
+```html
+<input type="text" name="entry.1070492133">
+<input type="text" name="entry.1070492134">
+<input type="text" name="entry.1070492135">
+```
+
+これがオリジナルフォームの入力欄となります。
 
 必須入力にしたい場合は `required` を付けます。
 
 例)
 
-`<input type="text" name="entry.1070492133" required>`
+```html
+<input type="text" name="entry.1070492133" required>
+<input type="text" name="entry.1070492134" required>
+<input type="text" name="entry.1070492135" required>
+```
 
 ※古いブラウザでは無視されます。
 
-回答欄の説明などは適時追加します。
+回答欄の説明や改行などは適時追加します。
 
 例)
 
-`好きな映画: <input type="text" name="entry.1070492133" required>`
+```html
+好きな映画: <input type="text" name="entry.1070492133" required><br>
+好きな食べ物: <input type="text" name="entry.1070492134" required><br>
+メールアドレス: <input type="text" name="entry.1070492135" required>
+```
 
 出来上がった回答欄を「回答欄エリア」に貼り付けます。
 

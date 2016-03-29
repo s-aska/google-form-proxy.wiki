@@ -67,7 +67,29 @@ var ds = document.querySelectorAll('input[name^="entry"]'); var s = ''; for (var
 (function ($, window, document) {
 $(document).ready(function(){
   var spinner = new Spinner();
-  var form = 
+  var form = $('form[data-form-key]');
+  form.on('submit', function(e){
+    e.preventDefault();
+    var data = form.serialize();
+    var formKey = form.data('form-key');
+    spinner.spin(document.body);
+    $.ajax({
+      url: "https://google-form-proxy.herokuapp.com/" + formKey,
+      data: form.serialize(),
+      type: "POST",
+      crossDomain: true,
+      dataType: 'json'
+    }).done(function(data){
+      spinner.spin();
+      alert('回答ありがとうございました。');
+    }).fail(function(){
+      spinner.spin();
+      alert('回答は失敗しました。');
+    });
+  });
+});
+})(jQuery, window, document);
+</script>
 </head>
 <body>
   <form data-form-key="フォームキー">

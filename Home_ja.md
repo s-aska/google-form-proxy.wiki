@@ -62,36 +62,19 @@ var ds = document.querySelectorAll('input[name^="entry"]'); var s = ''; for (var
 <html>
 <head>
 <script src="https://code.jquery.com/jquery-1.12.2.min.js" integrity="sha256-lZFHibXzMHo3GGeehn1hudTAP3Sc0uKXBXAzHX1sjtk=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js" crossorigin="anonymous"></script>
 <script type="text/javascript">
 (function ($, window, document) {
 $(document).ready(function(){
-  var form = $('form[data-form-key]');
-  form.on('submit', function(e){
-    e.preventDefault();
-    var data = form.serialize();
-    var formKey = form.data('form-key');
-    $.ajax({
-      url: "https://google-form-proxy.herokuapp.com/" + formKey,
-      data: form.serialize(),
-      type: "POST",
-      crossDomain: true,
-      dataType: 'json'
-    }).done(function(data){
-      alert('回答ありがとうございました。');
-    }).fail(function(){
-      alert('回答は失敗しました。');
-    });
-  });
-});
-})(jQuery, window, document);
-
-</script>
+  var spinner = new Spinner();
+  var form = 
 </head>
 <body>
   <form data-form-key="フォームキー">
     回答欄エリア
     <button>回答</button>
   </form>
+  <img src="https://google-form-proxy.herokuapp.com/" style="display:none">
 </body>
 </html>
 ```
@@ -156,14 +139,17 @@ $(document).ready(function(){
 <html>
 <head>
 <script src="https://code.jquery.com/jquery-1.12.2.min.js" integrity="sha256-lZFHibXzMHo3GGeehn1hudTAP3Sc0uKXBXAzHX1sjtk=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spin.js/2.3.2/spin.min.js" crossorigin="anonymous"></script>
 <script type="text/javascript">
 (function ($, window, document) {
 $(document).ready(function(){
+  var spinner = new Spinner();
   var form = $('form[data-form-key]');
   form.on('submit', function(e){
     e.preventDefault();
     var data = form.serialize();
     var formKey = form.data('form-key');
+    spinner.spin(document.body);
     $.ajax({
       url: "https://google-form-proxy.herokuapp.com/" + formKey,
       data: form.serialize(),
@@ -171,14 +157,15 @@ $(document).ready(function(){
       crossDomain: true,
       dataType: 'json'
     }).done(function(data){
+      spinner.spin();
       alert('回答ありがとうございました。');
     }).fail(function(){
+      spinner.spin();
       alert('回答は失敗しました。');
     });
   });
 });
 })(jQuery, window, document);
-
 </script>
 </head>
 <body>
@@ -188,6 +175,9 @@ $(document).ready(function(){
     メールアドレス: <input type="text" name="entry.1070492135" required>
     <button>回答</button>
   </form>
+  <img src="https://google-form-proxy.herokuapp.com/" style="display:none">
+</body>
+</html>
 </body>
 </html>
 ```

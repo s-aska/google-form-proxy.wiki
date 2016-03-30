@@ -82,6 +82,7 @@ $(document).ready(function(){
     }).done(function(data){
       spinner.spin();
       alert('回答ありがとうございました。');
+      location.href = 'http://www.google.co.jp/';
     }).fail(function(){
       spinner.spin();
       alert('回答は失敗しました。');

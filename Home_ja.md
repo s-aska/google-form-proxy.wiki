@@ -82,7 +82,7 @@ $(document).ready(function(){
     }).done(function(data){
       spinner.spin();
       alert('回答ありがとうございました。');
-      location.href = 'http://www.google.co.jp/';
+      location.href = form.data('return-url');
     }).fail(function(){
       spinner.spin();
       alert('回答は失敗しました。');
@@ -93,7 +93,7 @@ $(document).ready(function(){
 </script>
 </head>
 <body>
-  <form data-form-key="フォームキー">
+  <form data-form-key="フォームキー" data-return-url="回答後に移動するURL">
     回答欄エリア
     <button>回答</button>
   </form>
@@ -182,6 +182,7 @@ $(document).ready(function(){
     }).done(function(data){
       spinner.spin();
       alert('回答ありがとうございました。');
+      location.href = form.data('return-url');
     }).fail(function(){
       spinner.spin();
       alert('回答は失敗しました。');
@@ -192,7 +193,7 @@ $(document).ready(function(){
 </script>
 </head>
 <body>
-  <form data-form-key="1Qf48eC4C7-oknhHNzly">
+  <form data-form-key="1Qf48eC4C7-oknhHNzly" data-return-url="http://www.google.co.jp/">
     好きな映画: <input type="text" name="entry.1070492133" required><br>
     好きな食べ物: <input type="text" name="entry.1070492134" required><br>
     メールアドレス: <input type="text" name="entry.1070492135" required>

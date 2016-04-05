@@ -22,7 +22,9 @@ Heroku を使う場合は https://github.com/s-aska/google-form-proxy/ の Deplo
 
 https://docs.google.com/forms/u/0/ でアンケートを作成します。
 
-質問をすべて「記述式」で作成し、保存します。
+質問をすべて **記述式** で作成し、保存します。
+
+質問を **必須** にしたり **選択式** にすると正しく回答が記録されないことがあり危険です。
 
 #### 2. アンケートのフォームキーを控える
 
@@ -159,14 +161,14 @@ $(document).ready(function(){
 
 これがオリジナルフォームの入力欄となります。
 
-必須入力にしたい場合は `required` を付けます。
+必須入力にしたい場合は `required` と `data-label` を付けます。
 
 例）
 
 ```html
-<input type="text" name="entry.1070492133" required>
-<input type="text" name="entry.1070492134" required>
-<input type="text" name="entry.1070492135" required>
+<input type="text" name="entry.1070492133" required data-label="">
+<input type="text" name="entry.1070492134" required data-label="">
+<input type="text" name="entry.1070492135" required data-label="">
 ```
 
 ※古いブラウザでは無視されます。
@@ -176,9 +178,9 @@ $(document).ready(function(){
 例）
 
 ```html
-好きな映画: <input type="text" name="entry.1070492133" required><br>
-好きな食べ物: <input type="text" name="entry.1070492134" required><br>
-メールアドレス: <input type="text" name="entry.1070492135" required>
+好きな映画: <input type="text" name="entry.1070492133" required  data-label="好きな映画"><br>
+好きな食べ物: <input type="text" name="entry.1070492134" required  data-label="好きな食べ物"><br>
+メールアドレス: <input type="text" name="entry.1070492135" required  data-label="メールアドレス">
 ```
 
 出来上がった回答欄を「回答欄エリア」に貼り付けます。

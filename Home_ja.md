@@ -178,9 +178,9 @@ $(document).ready(function(){
 例）
 
 ```html
-好きな映画: <input type="text" name="entry.1070492133" required  data-label="好きな映画"><br>
-好きな食べ物: <input type="text" name="entry.1070492134" required  data-label="好きな食べ物"><br>
-メールアドレス: <input type="text" name="entry.1070492135" required  data-label="メールアドレス">
+好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画"><br>
+好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物"><br>
+メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス">
 ```
 
 出来上がった回答欄を「回答欄エリア」に貼り付けます。
@@ -249,9 +249,9 @@ $(document).ready(function(){
 </head>
 <body>
   <form data-form-key="1Qf48eC4C7-oknhHNzly" data-return-url="http://www.google.co.jp/">
-    好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画" required><br>
-    好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物" required><br>
-    メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス" required>
+    好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画"><br>
+    好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物"><br>
+    メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス">
     <button>回答</button>
   </form>
   <img src="https://google-form-proxy.herokuapp.com/" style="display:none">

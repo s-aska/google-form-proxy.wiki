@@ -68,8 +68,35 @@ var ds = document.querySelectorAll('input[name^="entry"]'); var s = ''; for (var
 $(document).ready(function(){
   var spinner = new Spinner();
   var form = $('form[data-form-key]');
+
   form.on('submit', function(e){
     e.preventDefault();
+
+    var errors = [];
+    var missing_labels = {};
+    var missings = [];
+    form.find('[required]').each(function(){
+      var ele   = $(this);
+      var name  = ele.attr('name');
+      var val   = ele.attr('type') === 'radio'
+                ? form.find('input[name="' + name + '"]:checked').val()
+                : ele.attr('type') === 'checkbox'
+                ? ele.is(':checked')
+                : ele.val();
+      if (!val) {
+        var label = ele.data('label') || name;
+        if (label in missing_labels) {
+          return;
+        }
+        missing_labels[label] = true;
+        missings.push(label);
+      }
+    });
+    if (missings.length) {
+      alert('右記の項目が未入力です。[ ' + missings.join(', ') + ' ]');
+      return false;
+    }
+
     var data = form.serialize();
     var formKey = form.data('form-key');
     spinner.spin(document.body);
@@ -170,6 +197,32 @@ $(document).ready(function(){
   var form = $('form[data-form-key]');
   form.on('submit', function(e){
     e.preventDefault();
+
+    var errors = [];
+    var missing_labels = {};
+    var missings = [];
+    form.find('[required]').each(function(){
+      var ele   = $(this);
+      var name  = ele.attr('name');
+      var val   = ele.attr('type') === 'radio'
+                ? form.find('input[name="' + name + '"]:checked').val()
+                : ele.attr('type') === 'checkbox'
+                ? ele.is(':checked')
+                : ele.val();
+      if (!val) {
+        var label = ele.data('label') || name;
+        if (label in missing_labels) {
+          return;
+        }
+        missing_labels[label] = true;
+        missings.push(label);
+      }
+    });
+    if (missings.length) {
+      alert('右記の項目が未入力です。[ ' + missings.join(', ') + ' ]');
+      return false;
+    }
+
     var data = form.serialize();
     var formKey = form.data('form-key');
     spinner.spin(document.body);
@@ -194,9 +247,9 @@ $(document).ready(function(){
 </head>
 <body>
   <form data-form-key="1Qf48eC4C7-oknhHNzly" data-return-url="http://www.google.co.jp/">
-    好きな映画: <input type="text" name="entry.1070492133" required><br>
-    好きな食べ物: <input type="text" name="entry.1070492134" required><br>
-    メールアドレス: <input type="text" name="entry.1070492135" required>
+    好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画" required><br>
+    好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物" required><br>
+    メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス" required>
     <button>回答</button>
   </form>
   <img src="https://google-form-proxy.herokuapp.com/" style="display:none">

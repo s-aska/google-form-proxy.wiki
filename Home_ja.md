@@ -249,6 +249,8 @@ $(document).ready(function(){
 </head>
 <body>
   <form data-form-key="1Qf48eC4C7-oknhHNzly" data-return-url="http://www.google.co.jp/">
+    性別: <input type="radio" name="entry.1461991488" value="男性" required data-label="性別"> 男性
+    <input type="radio" name="entry.1461991488" value="女性" required data-label="性別"> 女性<br>
     好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画"><br>
     好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物"><br>
     メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス">

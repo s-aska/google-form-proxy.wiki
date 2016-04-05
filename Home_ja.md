@@ -163,12 +163,16 @@ $(document).ready(function(){
 
 必須入力にしたい場合は `required` と `data-label` を付けます。
 
+ラジオボタンを必須入力にする場合、先頭の回答にだけ `required` と `data-label` を付けます。
+
 例）
 
 ```html
-<input type="text" name="entry.1070492133" required data-label="">
-<input type="text" name="entry.1070492134" required data-label="">
-<input type="text" name="entry.1070492135" required data-label="">
+質問1: 
+  <input type="radio" name="entry.1070492133" required data-label="質問1"> 選択肢1
+  <input type="radio" name="entry.1070492133"> 選択肢2<br>
+質問2: <input type="text" name="entry.1070492134" required data-label="質問2"><br>
+質問3: <input type="text" name="entry.1070492135" required data-label="質問3"><br>
 ```
 
 ※古いブラウザでは無視されます。
@@ -178,7 +182,9 @@ $(document).ready(function(){
 例）
 
 ```html
-好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画"><br>
+性別:
+  <input type="radio" name="entry.1070492133" value="男性" required data-label="性別"> 男性
+  <input type="radio" name="entry.1070492133" value="女性"> 女性<br>
 好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物"><br>
 メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス">
 ```
@@ -249,9 +255,9 @@ $(document).ready(function(){
 </head>
 <body>
   <form data-form-key="1Qf48eC4C7-oknhHNzly" data-return-url="http://www.google.co.jp/">
-    性別: <input type="radio" name="entry.1461991488" value="男性" required data-label="性別"> 男性
-    <input type="radio" name="entry.1461991488" value="女性" required data-label="性別"> 女性<br>
-    好きな映画: <input type="text" name="entry.1070492133" required data-label="好きな映画"><br>
+    性別:
+    <input type="radio" name="entry.1070492133" value="男性" required data-label="性別"> 男性
+    <input type="radio" name="entry.1070492133" value="女性"> 女性<br>
     好きな食べ物: <input type="text" name="entry.1070492134" required data-label="好きな食べ物"><br>
     メールアドレス: <input type="text" name="entry.1070492135" required data-label="メールアドレス">
     <button>回答</button>
